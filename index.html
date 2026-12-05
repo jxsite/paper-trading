@@ -43,6 +43,13 @@
   .badge.long { background: rgba(22,199,132,.15); color: #16c784; }
   .badge.short { background: rgba(234,57,67,.15); color: #ea3943; }
   .empty { padding: 16px; text-align: center; color: var(--muted); font-size: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+  .group { margin-bottom: 2px; }
+  .ghead { display: flex; align-items: baseline; gap: 6px; padding: 12px 2px 2px; cursor: pointer; }
+  .ghead .arr { color: var(--faint); font-size: 11px; transition: transform .15s; }
+  .group:not([open]) .ghead .arr { transform: rotate(-90deg); }
+  .ghead b { font-size: 16px; }
+  .ghead .gmeta { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; }
+  .ghead .gmeta b { font-size: 12px; }
   footer { margin-top: 18px; color: var(--faint); font-size: 11px; line-height: 1.8; }
   .err { color: #ea3943; }
 </style>
@@ -53,20 +60,21 @@
     <h1>📒 Livermore 策略模拟盘</h1>
     <button class="btn" id="themeBtn">🌓 自动</button>
   </div>
-  <p class="sub">信号来自每日 Livermore 12% / 6% 扫描 · 分注 20%/$100 · 50%/$250 · 20%/$100 · 10%/$50 · 做空为模拟卖空 · 不含手续费</p>
+  <p class="sub">信号来自每日 Livermore 12% / 6% 扫描 · 做多分注 20%/$100 · 50%/$250 · 20%/$100 · 10%/$50 · 做空注额减半 20%/$50 · 50%/$125 · 20%/$50 · 10%/$25 · 72h时间止损(系统自定) · 做空为模拟卖空 · 不含手续费</p>
   <p class="meta">持仓更新 <span id="updatedAt">—</span> · 价格更新 <span id="priceTime">—</span><button class="btn" id="refreshBtn">⟳ 刷新</button></p>
 </header>
 
 <section class="cards" id="summaryCards"></section>
 
-<h2>持仓中 (<span id="openCount">0</span>)</h2>
+<h2>持仓中 (<span id="openCount">0</span> 笔 · <span id="openCoins">0</span> 币)</h2>
 <div id="openList"></div>
 
-<h2>已平仓 (<span id="closedCount">0</span>)</h2>
+<h2>已平仓 (<span id="closedCount">0</span> 笔 · <span id="closedCoins">0</span> 币)</h2>
 <div id="closedList"></div>
 
 <footer>
-  <p>· 注次按该币种该方向实际买入顺序排：第1笔=第1注(20%/$100)，第2笔=第2注(50%/$250)，第3笔=第3注(20%/$100)，第4笔=第4注(10%/$50)；信号类型（入场1/2/3）仅记录备查。</p>
+  <p>· 注次按该币种该方向实际买入顺序排：做多第1笔=第1注(20%/$100)，第2笔=第2注(50%/$250)，第3笔=第3注(20%/$100)，第4笔=第4注(10%/$50)；做空注额减半（系统自定）：$50/$125/$50/$25；信号类型（入场1/2/3）仅记录备查。</p>
+  <p>· 72小时时间止损（系统自定）：某注升到保本档（止损线移到成本价）后72小时内没能升到锁盈档，就按市价直接平掉，不等它磨回成本价。</p>
   <p>· 做多盈亏 = (现价−入场价)×数量；做空盈亏 = (入场价−现价)×数量；盈亏%以本注金额计。</p>
   <p>· 持仓与出场由每日早报扫描自动维护；价格每 5 分钟自动刷新，数据来源 CoinGecko；6:00–18:00 自动日间模式。</p>
   <p>· 本页为策略跟踪模拟记录，不构成投资建议。</p>
@@ -94,8 +102,9 @@ const fmt$ = n => (n >= 0 ? '+' : '') + n.toFixed(2);
 const fmtPct = n => (n >= 0 ? '+' : '') + n.toFixed(2) + '%';
 const cls = n => n >= 0 ? 'pos' : 'neg';
 const badge = d => d === '做多' ? '<span class="badge long">做多</span>' : '<span class="badge short">做空</span>';
-const trancheLine = p => `第${p.tranche}注 · <b>${p.tranche_pct}</b>仓位 · 本金 $${p.amount_usd} · 信号 ${p.signal}`;
-const daysHeld = d => Math.max(0, Math.round((Date.now() - new Date(d + 'T00:00:00Z').getTime()) / 86400000));
+const trancheLine = p => `第${p.tranche}注 · <b>${p.tranche_pct || '—'}</b>仓位 · 本金 $${p.amount_usd ?? '—'} · 信号 ${p.signal}`;
+const dstr = d => d ? d.slice(5) : '—';
+const daysHeld = d => d ? Math.max(0, Math.round((Date.now() - new Date(d + 'T00:00:00Z').getTime()) / 86400000)) : '—';
 
 let POS = null;
 
@@ -111,6 +120,27 @@ function pnlOf(p, cur) {
   return { usd, pct: usd / p.amount_usd * 100 };
 }
 
+// ---------- 按币种分组：同一标的的各注（第1/2/3/4注）放进同一组 ----------
+function groupByCoin(list) {
+  const map = new Map();
+  list.forEach(p => {
+    const key = p.coin.toUpperCase();
+    if (!map.has(key)) map.set(key, { coin: key, name: p.name || '', items: [] });
+    map.get(key).items.push(p);
+  });
+  return [...map.values()];
+}
+// 组内按最后一条记录的日期倒序（最近有动作的币在前）；组内保持原顺序（第1注→第4注）
+function sortGroups(groups, dateField) {
+  groups.sort((a, b) => (b.items[b.items.length - 1][dateField] || '').localeCompare(a.items[a.items.length - 1][dateField] || ''));
+  return groups;
+}
+function dirCount(items) {
+  const l = items.filter(p => p.direction === '做多').length;
+  const s = items.length - l;
+  return (l ? `做多 ${l} 笔` : '') + (l && s ? ' · ' : '') + (s ? `做空 ${s} 笔` : '');
+}
+
 function render(prices) {
   const open = POS.open || [], closed = POS.closed || [];
   document.getElementById('openCount').textContent = open.length;
@@ -118,52 +148,75 @@ function render(prices) {
 
   let unreal = 0, invested = 0;
   const ol = document.getElementById('openList');
+  const openGroups = groupByCoin(open);
+  document.getElementById('openCoins').textContent = openGroups.length;
   if (!open.length) {
     ol.innerHTML = '<div class="empty">暂无持仓</div>';
   } else {
-    ol.innerHTML = open.map(p => {
-      invested += p.amount_usd;
-      const px = prices[p.coingecko_id];
-      const cur = (px && px.usd !== undefined) ? px.usd : null;
-      let pnlTop = '<span class="err">价格失败</span>', pctCell = '—';
-      if (cur !== null) {
-        const { usd, pct } = pnlOf(p, cur);
-        unreal += usd;
-        pnlTop = `<span class="${cls(usd)}">${fmt$(usd)}</span>`;
-        pctCell = `<span class="${cls(pct)}">${fmtPct(pct)}</span>`;
-      }
-      return `<div class="pcard">
-        <div class="phead"><div><b>${p.coin.toUpperCase()}</b><span class="cname">${p.name || ''}</span>${badge(p.direction)}</div><div class="pnl">${pnlTop}</div></div>
-        <div class="tline">${trancheLine(p)}</div>
-        <div class="pgrid">
-          <div><i>入场</i>${p.entry_date.slice(5)} @ ${p.entry_price}</div>
-          <div><i>数量</i>${p.qty}</div>
-          <div><i>现价</i>${cur !== null ? cur : '—'}</div>
-          <div><i>持仓</i>${daysHeld(p.entry_date)}天</div>
-          <div><i>盈亏</i>${pctCell}</div>
-        </div>
-      </div>`;
+    sortGroups(openGroups, 'entry_date');
+    ol.innerHTML = openGroups.map(g => {
+      let gUnreal = 0, gKnown = true;
+      const cards = g.items.map(p => {
+        invested += p.amount_usd;
+        const px = prices[p.coingecko_id];
+        const cur = (px && px.usd !== undefined) ? px.usd : null;
+        let pnlTop = '<span class="err">价格失败</span>', pctCell = '—';
+        if (cur !== null) {
+          const { usd, pct } = pnlOf(p, cur);
+          unreal += usd; gUnreal += usd;
+          pnlTop = `<span class="${cls(usd)}">${fmt$(usd)}</span>`;
+          pctCell = `<span class="${cls(pct)}">${fmtPct(pct)}</span>`;
+        } else { gKnown = false; }
+        return `<div class="pcard">
+          <div class="phead"><div><b>${p.coin.toUpperCase()}</b><span class="cname">${p.name || ''}</span>${badge(p.direction)}</div><div class="pnl">${pnlTop}</div></div>
+          <div class="tline">${trancheLine(p)}</div>
+          <div class="pgrid">
+            <div><i>入场</i>${dstr(p.entry_date)} @ ${p.entry_price}</div>
+            <div><i>数量</i>${p.qty}</div>
+            <div><i>现价</i>${cur !== null ? cur : '—'}</div>
+            <div><i>持仓</i>${daysHeld(p.entry_date)}天</div>
+            <div><i>盈亏</i>${pctCell}</div>
+          </div>
+        </div>`;
+      }).join('');
+      const sub = gKnown ? `<b class="${cls(gUnreal)}">${fmt$(gUnreal)}</b>` : '—';
+      return `<details class="group" open>
+        <summary class="ghead"><span class="arr">▾</span><b>${g.coin}</b><span class="cname">${g.name}</span><span class="gmeta">${dirCount(g.items)} · 未实现 ${sub}</span></summary>
+        ${cards}
+      </details>`;
     }).join('');
   }
 
   let realized = 0, wins = 0;
   const cl = document.getElementById('closedList');
+  const closedGroups = groupByCoin(closed);
+  document.getElementById('closedCoins').textContent = closedGroups.length;
   if (!closed.length) {
     cl.innerHTML = '<div class="empty">暂无已平仓记录</div>';
   } else {
-    cl.innerHTML = closed.map(p => {
-      realized += p.pnl_usd;
-      if (p.pnl_usd > 0) wins++;
-      return `<div class="pcard">
-        <div class="phead"><div><b>${p.coin.toUpperCase()}</b><span class="cname">${p.name || ''}</span>${badge(p.direction)}</div>
-        <div class="pnl"><span class="${cls(p.pnl_usd)}">${fmt$(p.pnl_usd)}</span></div></div>
-        <div class="tline">${trancheLine(p)} · ${p.exit_reason}</div>
-        <div class="pgrid">
-          <div><i>入场</i>${p.entry_date.slice(5)} @ ${p.entry_price}</div>
-          <div><i>出场</i>${p.exit_date.slice(5)} @ ${p.exit_price}</div>
-          <div><i>盈亏</i><span class="${cls(p.pnl_pct)}">${fmtPct(p.pnl_pct)}</span></div>
-        </div>
-      </div>`;
+    sortGroups(closedGroups, 'exit_date');
+    cl.innerHTML = closedGroups.map((g, gi) => {
+      let gReal = 0, gWins = 0;
+      const cards = g.items.map(p => {
+        realized += p.pnl_usd;
+        gReal += p.pnl_usd;
+        if (p.pnl_usd > 0) { wins++; gWins++; }
+        return `<div class="pcard">
+          <div class="phead"><div><b>${p.coin.toUpperCase()}</b><span class="cname">${p.name || ''}</span>${badge(p.direction)}</div>
+          <div class="pnl"><span class="${cls(p.pnl_usd)}">${fmt$(p.pnl_usd)}</span></div></div>
+          <div class="tline">${trancheLine(p)} · ${p.exit_reason}</div>
+          <div class="pgrid">
+            <div><i>入场</i>${dstr(p.entry_date)} @ ${p.entry_price}</div>
+            <div><i>出场</i>${dstr(p.exit_date)} @ ${p.exit_price}</div>
+            <div><i>盈亏</i><span class="${cls(p.pnl_pct)}">${fmtPct(p.pnl_pct)}</span></div>
+          </div>
+        </div>`;
+      }).join('');
+      const wr = g.items.length ? (gWins / g.items.length * 100).toFixed(0) + '%' : '—';
+      return `<details class="group"${gi === 0 ? ' open' : ''}>
+        <summary class="ghead"><span class="arr">▾</span><b>${g.coin}</b><span class="cname">${g.name}</span><span class="gmeta">${g.items.length} 笔 · 已实现 <b class="${cls(gReal)}">${fmt$(gReal)}</b> · 胜率 ${wr}</span></summary>
+        ${cards}
+      </details>`;
     }).join('');
   }
 
