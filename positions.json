@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T08:59:39Z",
+  "updated_at": "2026-12-11T00:23:21Z",
   "note": "注次按该币种该方向实际买入顺序：做多第1注20%/$100，第2注50%/$250，第3注20%/$100，第4注10%/$50；做空注额减半（系统自定2026-10-11）：$50/$125/$50/$25；72小时时间止损（系统自定2026-10-11，用户10-10批准）：升至保本档后72小时内未升至锁盈档则按市价平仓；做空为模拟卖空，不含手续费",
   "open": [
     {
@@ -16,9 +16,9 @@
       "qty": 0.072609,
       "stop_price": 647.3027999999999,
       "stop_tier": 2,
-      "last_price": 467.11,
-      "last_price_at": "2026-12-07T08:59:39Z",
-      "unrealized_pnl": 16.08,
+      "last_price": 440.61,
+      "last_price_at": "2026-12-11T00:01:28Z",
+      "unrealized_pnl": 18.01,
       "stop_status": "正常"
     },
     {
@@ -35,9 +35,9 @@
       "qty": 0.036811,
       "stop_price": 638.3915999999999,
       "stop_tier": 2,
-      "last_price": 467.11,
-      "last_price_at": "2026-12-07T08:59:39Z",
-      "unrealized_pnl": 7.81,
+      "last_price": 440.61,
+      "last_price_at": "2026-12-11T00:01:28Z",
+      "unrealized_pnl": 8.78,
       "stop_status": "正常"
     },
     {
@@ -54,9 +54,9 @@
       "qty": 82.896194,
       "stop_price": 0.28348708,
       "stop_tier": 2,
-      "last_price": 0.266342,
-      "last_price_at": "2026-12-07T08:59:39Z",
-      "unrealized_pnl": 2.92,
+      "last_price": 0.26832,
+      "last_price_at": "2026-12-11T00:01:28Z",
+      "unrealized_pnl": 2.76,
       "stop_status": "正常"
     },
     {
@@ -73,9 +73,9 @@
       "qty": 5.562973,
       "stop_price": 9.52728,
       "stop_tier": 0,
-      "last_price": 8.96,
-      "last_price_at": "2026-12-07T08:59:39Z",
-      "unrealized_pnl": 0.16,
+      "last_price": 9.31,
+      "last_price_at": "2026-12-11T00:01:28Z",
+      "unrealized_pnl": -1.79,
       "stop_status": "正常"
     },
     {
@@ -92,9 +92,28 @@
       "qty": 14.185202,
       "stop_price": 9.34072,
       "stop_tier": 0,
-      "last_price": 8.96,
-      "last_price_at": "2026-12-07T08:59:39Z",
-      "unrealized_pnl": -2.1,
+      "last_price": 9.31,
+      "last_price_at": "2026-12-11T00:01:28Z",
+      "unrealized_pnl": -7.06,
+      "stop_status": "正常"
+    },
+    {
+      "coin": "cro",
+      "name": "Cronos",
+      "coingecko_id": "crypto-com-chain",
+      "direction": "做空",
+      "signal": "空3",
+      "tranche": 4,
+      "tranche_pct": "10%",
+      "amount_usd": 25.0,
+      "entry_date": "2026-12-10",
+      "entry_price": 0.035,
+      "qty": 714.285714,
+      "stop_price": 0.0371,
+      "stop_tier": 0,
+      "last_price": 0.035,
+      "last_price_at": "2026-12-11T00:23:21Z",
+      "unrealized_pnl": 0.0,
       "stop_status": "正常"
     }
   ],
@@ -4034,9 +4053,9 @@
   ],
   "summary": {
     "open_count": 5,
-    "total_unrealized_pnl_usd": 24.87,
-    "price_snapshot_at": "2026-12-07T08:59:39Z",
+    "total_unrealized_pnl_usd": 20.7,
+    "price_snapshot_at": "2026-12-11T00:01:28Z",
     "source": "CoinGecko simple/price"
   },
-  "pending_push": true
+  "pending_push": false
 }
