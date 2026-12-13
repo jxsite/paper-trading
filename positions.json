@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T17:59:33Z",
+  "updated_at": "2026-12-13T02:59:44Z",
   "note": "注次按该币种该方向实际买入顺序：做多第1注20%/$100，第2注50%/$250，第3注20%/$100，第4注10%/$50；做空注额减半（系统自定2026-10-11）：$50/$125/$50/$25；72小时时间止损（系统自定2026-10-11，用户10-10批准）：升至保本档后72小时内未升至锁盈档则按市价平仓；做空为模拟卖空，不含手续费",
   "open": [
     {
@@ -16,9 +16,9 @@
       "qty": 0.072609,
       "stop_price": 647.3027999999999,
       "stop_tier": 2,
-      "last_price": 451.19,
-      "last_price_at": "2026-12-12T17:59:33Z",
-      "unrealized_pnl": 17.24,
+      "last_price": 453.4,
+      "last_price_at": "2026-12-13T02:59:44Z",
+      "unrealized_pnl": 17.08,
       "stop_status": "正常"
     },
     {
@@ -35,9 +35,9 @@
       "qty": 0.036811,
       "stop_price": 638.3915999999999,
       "stop_tier": 2,
-      "last_price": 451.19,
-      "last_price_at": "2026-12-12T17:59:33Z",
-      "unrealized_pnl": 8.39,
+      "last_price": 453.4,
+      "last_price_at": "2026-12-13T02:59:44Z",
+      "unrealized_pnl": 8.31,
       "stop_status": "正常"
     },
     {
@@ -54,28 +54,9 @@
       "qty": 82.896194,
       "stop_price": 0.28348708,
       "stop_tier": 2,
-      "last_price": 0.272181,
-      "last_price_at": "2026-12-12T17:59:33Z",
-      "unrealized_pnl": 2.44,
-      "stop_status": "正常"
-    },
-    {
-      "coin": "leo",
-      "name": "LEO Token",
-      "coingecko_id": "leo-token",
-      "direction": "做空",
-      "signal": "空1",
-      "tranche": 1,
-      "tranche_pct": "20%",
-      "amount_usd": 50.0,
-      "entry_date": "2026-11-25",
-      "entry_price": 8.988,
-      "qty": 5.562973,
-      "stop_price": 9.52728,
-      "stop_tier": 0,
-      "last_price": 9.35,
-      "last_price_at": "2026-12-12T17:59:33Z",
-      "unrealized_pnl": -2.01,
+      "last_price": 0.273431,
+      "last_price_at": "2026-12-13T02:59:44Z",
+      "unrealized_pnl": 2.33,
       "stop_status": "正常"
     },
     {
@@ -92,9 +73,9 @@
       "qty": 714.285714,
       "stop_price": 0.0371,
       "stop_tier": 0,
-      "last_price": 0.03397096,
-      "last_price_at": "2026-12-12T17:59:33Z",
-      "unrealized_pnl": 0.74,
+      "last_price": 0.03381992,
+      "last_price_at": "2026-12-13T02:59:44Z",
+      "unrealized_pnl": 0.84,
       "stop_status": "正常"
     }
   ],
@@ -4050,12 +4031,32 @@
       "exit_reason": "止损",
       "pnl_usd": -7.63,
       "pnl_pct": -6.11
+    },
+    {
+      "coin": "leo",
+      "name": "LEO Token",
+      "coingecko_id": "leo-token",
+      "direction": "做空",
+      "signal": "空1",
+      "tranche": 1,
+      "tranche_pct": "20%",
+      "amount_usd": 50.0,
+      "entry_date": "2026-11-25",
+      "entry_price": 8.988,
+      "qty": 5.562973,
+      "stop_price": 9.52728,
+      "stop_tier": 0,
+      "exit_date": "2026-12-13",
+      "exit_price": 9.58,
+      "exit_reason": "止损",
+      "pnl_usd": -3.29,
+      "pnl_pct": -6.59
     }
   ],
   "summary": {
-    "open_count": 5,
-    "total_unrealized_pnl_usd": 26.8,
-    "price_snapshot_at": "2026-12-12T17:59:33Z",
+    "open_count": 4,
+    "total_unrealized_pnl_usd": 28.56,
+    "price_snapshot_at": "2026-12-13T02:59:44Z",
     "source": "CoinGecko simple/price"
   },
   "pending_push": true
