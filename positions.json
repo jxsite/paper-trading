@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T02:59:44Z",
+  "updated_at": "2026-12-13T13:59:35Z",
   "note": "注次按该币种该方向实际买入顺序：做多第1注20%/$100，第2注50%/$250，第3注20%/$100，第4注10%/$50；做空注额减半（系统自定2026-10-11）：$50/$125/$50/$25；72小时时间止损（系统自定2026-10-11，用户10-10批准）：升至保本档后72小时内未升至锁盈档则按市价平仓；做空为模拟卖空，不含手续费",
   "open": [
     {
@@ -16,9 +16,9 @@
       "qty": 0.072609,
       "stop_price": 647.3027999999999,
       "stop_tier": 2,
-      "last_price": 453.4,
-      "last_price_at": "2026-12-13T02:59:44Z",
-      "unrealized_pnl": 17.08,
+      "last_price": 451.26,
+      "last_price_at": "2026-12-13T13:59:35Z",
+      "unrealized_pnl": 17.23,
       "stop_status": "正常"
     },
     {
@@ -35,9 +35,9 @@
       "qty": 0.036811,
       "stop_price": 638.3915999999999,
       "stop_tier": 2,
-      "last_price": 453.4,
-      "last_price_at": "2026-12-13T02:59:44Z",
-      "unrealized_pnl": 8.31,
+      "last_price": 451.26,
+      "last_price_at": "2026-12-13T13:59:35Z",
+      "unrealized_pnl": 8.39,
       "stop_status": "正常"
     },
     {
@@ -54,9 +54,9 @@
       "qty": 82.896194,
       "stop_price": 0.28348708,
       "stop_tier": 2,
-      "last_price": 0.273431,
-      "last_price_at": "2026-12-13T02:59:44Z",
-      "unrealized_pnl": 2.33,
+      "last_price": 0.275248,
+      "last_price_at": "2026-12-13T13:59:35Z",
+      "unrealized_pnl": 2.18,
       "stop_status": "正常"
     },
     {
@@ -71,12 +71,13 @@
       "entry_date": "2026-12-10",
       "entry_price": 0.035,
       "qty": 714.285714,
-      "stop_price": 0.0371,
-      "stop_tier": 0,
-      "last_price": 0.03381992,
-      "last_price_at": "2026-12-13T02:59:44Z",
-      "unrealized_pnl": 0.84,
-      "stop_status": "正常"
+      "stop_price": 0.035,
+      "stop_tier": 1,
+      "last_price": 0.03285092,
+      "last_price_at": "2026-12-13T13:59:35Z",
+      "unrealized_pnl": 1.54,
+      "stop_status": "正常",
+      "tier1_at": "2026-12-13T13:59:35Z"
     }
   ],
   "closed": [
@@ -4055,8 +4056,8 @@
   ],
   "summary": {
     "open_count": 4,
-    "total_unrealized_pnl_usd": 28.56,
-    "price_snapshot_at": "2026-12-13T02:59:44Z",
+    "total_unrealized_pnl_usd": 29.34,
+    "price_snapshot_at": "2026-12-13T13:59:35Z",
     "source": "CoinGecko simple/price"
   },
   "pending_push": true
