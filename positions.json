@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T07:59:35Z",
+  "updated_at": "2026-12-18T00:59:30Z",
   "note": "注次按该币种该方向实际买入顺序：做多第1注20%/$100，第2注50%/$250，第3注20%/$100，第4注10%/$50；做空注额减半（系统自定2026-10-11）：$50/$125/$50/$25；72小时时间止损（系统自定2026-10-11，用户10-10批准）：升至保本档后72小时内未升至锁盈档则按市价平仓；做空为模拟卖空，不含手续费",
   "open": [
     {
@@ -16,9 +16,9 @@
       "qty": 0.072609,
       "stop_price": 647.3027999999999,
       "stop_tier": 2,
-      "last_price": 446.64,
-      "last_price_at": "2026-12-14T07:59:35Z",
-      "unrealized_pnl": 17.57,
+      "last_price": 437.92,
+      "last_price_at": "2026-12-18T00:59:30Z",
+      "unrealized_pnl": 18.2,
       "stop_status": "正常"
     },
     {
@@ -35,9 +35,9 @@
       "qty": 0.036811,
       "stop_price": 638.3915999999999,
       "stop_tier": 2,
-      "last_price": 446.64,
-      "last_price_at": "2026-12-14T07:59:35Z",
-      "unrealized_pnl": 8.56,
+      "last_price": 437.92,
+      "last_price_at": "2026-12-18T00:59:30Z",
+      "unrealized_pnl": 8.88,
       "stop_status": "正常"
     },
     {
@@ -54,9 +54,28 @@
       "qty": 82.896194,
       "stop_price": 0.28348708,
       "stop_tier": 2,
-      "last_price": 0.277347,
-      "last_price_at": "2026-12-14T07:59:35Z",
-      "unrealized_pnl": 2.01,
+      "last_price": 0.278859,
+      "last_price_at": "2026-12-18T00:59:30Z",
+      "unrealized_pnl": 1.88,
+      "stop_status": "正常"
+    },
+    {
+      "coin": "leo",
+      "name": "LEO Token",
+      "coingecko_id": "leo-token",
+      "direction": "做空",
+      "signal": "空2",
+      "tranche": 3,
+      "tranche_pct": "20%",
+      "amount_usd": 50.0,
+      "entry_date": "2026-12-16",
+      "entry_price": 9.048,
+      "qty": 5.526083,
+      "stop_price": 9.59088,
+      "stop_tier": 0,
+      "last_price": 8.98,
+      "last_price_at": "2026-12-18T00:59:30Z",
+      "unrealized_pnl": 0.38,
       "stop_status": "正常"
     }
   ],
@@ -4055,10 +4074,10 @@
     }
   ],
   "summary": {
-    "open_count": 3,
-    "total_unrealized_pnl_usd": 28.14,
-    "price_snapshot_at": "2026-12-14T07:59:35Z",
-    "source": "CoinGecko simple/price"
+    "open_count": 4,
+    "total_unrealized_pnl_usd": 29.34,
+    "price_snapshot_at": "2026-12-18T00:16:44Z",
+    "source": "Kraken/OKX 日收盘(早报对账)"
   },
   "pending_push": true
 }
