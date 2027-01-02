@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T00:59:30Z",
+  "updated_at": "2027-01-02T05:59:30Z",
   "note": "注次按该币种该方向实际买入顺序：做多第1注20%/$100，第2注50%/$250，第3注20%/$100，第4注10%/$50；做空注额减半（系统自定2026-10-11）：$50/$125/$50/$25；72小时时间止损（系统自定2026-10-11，用户10-10批准）：升至保本档后72小时内未升至锁盈档则按市价平仓；做空为模拟卖空，不含手续费",
   "open": [
     {
@@ -16,9 +16,9 @@
       "qty": 5.526083,
       "stop_price": 9.59088,
       "stop_tier": 0,
-      "last_price": 9.01,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.21,
+      "last_price": 8.98,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.38,
       "stop_status": "正常"
     },
     {
@@ -33,12 +33,13 @@
       "entry_date": "2026-12-26",
       "entry_price": 0.126922,
       "qty": 393.942736,
-      "stop_price": 0.13453732,
-      "stop_tier": 0,
-      "last_price": 0.120277,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 2.62,
-      "stop_status": "正常"
+      "stop_price": 0.126922,
+      "stop_tier": 1,
+      "last_price": 0.118989,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 3.13,
+      "stop_status": "正常",
+      "tier1_at": "2027-01-02T05:59:30Z"
     },
     {
       "coin": "avax",
@@ -55,7 +56,7 @@
       "stop_price": 5.756,
       "stop_tier": 1,
       "last_price": 5.32,
-      "last_price_at": "2027-01-02T00:59:30Z",
+      "last_price_at": "2027-01-02T05:59:30Z",
       "unrealized_pnl": 3.79,
       "stop_status": "正常",
       "tier1_at": "2027-01-01T23:59:44Z"
@@ -75,7 +76,7 @@
       "stop_price": 3.145e-06,
       "stop_tier": 1,
       "last_price": 2.89e-06,
-      "last_price_at": "2027-01-02T00:59:30Z",
+      "last_price_at": "2027-01-02T05:59:30Z",
       "unrealized_pnl": 4.05,
       "stop_status": "正常",
       "tier1_at": "2026-12-31T16:59:27Z"
@@ -94,9 +95,9 @@
       "qty": 64.766,
       "stop_price": 0.77201,
       "stop_tier": 1,
-      "last_price": 0.717625,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 3.52,
+      "last_price": 0.718949,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 3.44,
       "stop_status": "正常",
       "tier1_at": "2027-01-02T00:59:30Z"
     },
@@ -114,9 +115,9 @@
       "qty": 6.59568,
       "stop_price": 7.58072,
       "stop_tier": 1,
-      "last_price": 7.11,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 3.1,
+      "last_price": 7.1,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 3.17,
       "stop_status": "正常",
       "tier1_at": "2027-01-02T00:59:30Z"
     },
@@ -134,9 +135,9 @@
       "qty": 1.25565,
       "stop_price": 42.2092,
       "stop_tier": 0,
-      "last_price": 38.58,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 1.56,
+      "last_price": 38.27,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 1.95,
       "stop_status": "正常"
     },
     {
@@ -153,9 +154,9 @@
       "qty": 0.282249,
       "stop_price": 166.519496,
       "stop_tier": 2,
-      "last_price": 144.38,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 9.25,
+      "last_price": 146.9,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 8.54,
       "stop_status": "正常"
     },
     {
@@ -172,9 +173,9 @@
       "qty": 1100.836636,
       "stop_price": 0.04542,
       "stop_tier": 1,
-      "last_price": 0.04149425,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 4.32,
+      "last_price": 0.04131971,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 4.51,
       "stop_status": "正常",
       "tier1_at": "2027-01-01T21:59:45Z"
     },
@@ -193,7 +194,7 @@
       "stop_price": 5.82894,
       "stop_tier": 0,
       "last_price": 5.32,
-      "last_price_at": "2027-01-02T00:59:30Z",
+      "last_price_at": "2027-01-02T05:59:30Z",
       "unrealized_pnl": 4.07,
       "stop_status": "正常"
     },
@@ -212,7 +213,7 @@
       "stop_price": 3.2372e-06,
       "stop_tier": 0,
       "last_price": 2.89e-06,
-      "last_price_at": "2027-01-02T00:59:30Z",
+      "last_price_at": "2027-01-02T05:59:30Z",
       "unrealized_pnl": 6.71,
       "stop_status": "正常"
     },
@@ -230,9 +231,9 @@
       "qty": 461.787116,
       "stop_price": 0.1147715,
       "stop_tier": 0,
-      "last_price": 0.103029,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 2.42,
+      "last_price": 0.103297,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 2.3,
       "stop_status": "正常"
     },
     {
@@ -249,9 +250,9 @@
       "qty": 0.796343,
       "stop_price": 156.9676,
       "stop_tier": 1,
-      "last_price": 144.38,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 10.02,
+      "last_price": 146.9,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 8.02,
       "stop_status": "正常",
       "tier1_at": "2027-01-01T21:59:45Z"
     },
@@ -269,9 +270,9 @@
       "qty": 16.88961,
       "stop_price": 7.84506,
       "stop_tier": 0,
-      "last_price": 7.11,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 4.91,
+      "last_price": 7.1,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 5.08,
       "stop_status": "正常"
     },
     {
@@ -288,9 +289,9 @@
       "qty": 1003.218324,
       "stop_price": 0.13207494,
       "stop_tier": 0,
-      "last_price": 0.120277,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 4.34,
+      "last_price": 0.118989,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 5.63,
       "stop_status": "正常"
     },
     {
@@ -307,9 +308,9 @@
       "qty": 2902.92615,
       "stop_price": 0.0456436,
       "stop_tier": 0,
-      "last_price": 0.04149425,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 4.55,
+      "last_price": 0.04131971,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 5.05,
       "stop_status": "正常"
     },
     {
@@ -326,9 +327,9 @@
       "qty": 73.778958,
       "stop_price": 0.718362,
       "stop_tier": 0,
-      "last_price": 0.671712,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.44,
+      "last_price": 0.67084,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.51,
       "stop_status": "正常"
     },
     {
@@ -345,9 +346,9 @@
       "qty": 0.001057,
       "stop_price": 50160.366,
       "stop_tier": 0,
-      "last_price": 46778.0,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.57,
+      "last_price": 46897.0,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.45,
       "stop_status": "正常"
     },
     {
@@ -364,9 +365,9 @@
       "qty": 0.032289,
       "stop_price": 1641.4312,
       "stop_tier": 0,
-      "last_price": 1533.42,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.49,
+      "last_price": 1526.06,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.73,
       "stop_status": "正常"
     },
     {
@@ -383,9 +384,9 @@
       "qty": 0.111247,
       "stop_price": 476.417,
       "stop_tier": 0,
-      "last_price": 444.6,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.54,
+      "last_price": 445.86,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.4,
       "stop_status": "正常"
     },
     {
@@ -402,9 +403,9 @@
       "qty": 171.430139,
       "stop_price": 0.7729096,
       "stop_tier": 0,
-      "last_price": 0.717625,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 1.98,
+      "last_price": 0.718949,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 1.75,
       "stop_status": "正常"
     },
     {
@@ -421,9 +422,9 @@
       "qty": 0.128713,
       "stop_price": 411.7676,
       "stop_tier": 0,
-      "last_price": 382.36,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.79,
+      "last_price": 382.5,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.77,
       "stop_status": "正常"
     },
     {
@@ -440,9 +441,9 @@
       "qty": 1137.700434,
       "stop_price": 0.046585198,
       "stop_tier": 0,
-      "last_price": 0.04344828,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.57,
+      "last_price": 0.04375266,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.22,
       "stop_status": "正常"
     },
     {
@@ -459,9 +460,9 @@
       "qty": 1.03584,
       "stop_price": 51.1662,
       "stop_tier": 0,
-      "last_price": 47.81,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.48,
+      "last_price": 47.85,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 0.44,
       "stop_status": "正常"
     },
     {
@@ -478,9 +479,9 @@
       "qty": 1197.008437,
       "stop_price": 0.11069262,
       "stop_tier": 0,
-      "last_price": 0.103029,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 1.67,
+      "last_price": 0.103297,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 1.35,
       "stop_status": "正常"
     },
     {
@@ -497,9 +498,9 @@
       "qty": 0.277331,
       "stop_price": 191.1074,
       "stop_tier": 0,
-      "last_price": 177.06,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 0.9,
+      "last_price": 176.32,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 1.1,
       "stop_status": "正常"
     },
     {
@@ -516,9 +517,9 @@
       "qty": 92.816039,
       "stop_price": 0.571022,
       "stop_tier": 0,
-      "last_price": 0.527365,
-      "last_price_at": "2027-01-02T00:59:30Z",
-      "unrealized_pnl": 1.05,
+      "last_price": 0.521914,
+      "last_price_at": "2027-01-02T05:59:30Z",
+      "unrealized_pnl": 1.56,
       "stop_status": "正常"
     }
   ],
@@ -4811,8 +4812,8 @@
   ],
   "summary": {
     "open_count": 27,
-    "total_unrealized_pnl_usd": 78.92,
-    "price_snapshot_at": "2027-01-02T00:59:30Z",
+    "total_unrealized_pnl_usd": 79.1,
+    "price_snapshot_at": "2027-01-02T05:59:30Z",
     "source": "CoinGecko simple/price"
   },
   "pending_push": true
